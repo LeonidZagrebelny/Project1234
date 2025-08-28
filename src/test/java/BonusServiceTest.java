@@ -36,13 +36,13 @@ public class BonusServiceTest {
     }
 
     @Test
-    void shouldCalculateForRegisteredAndZeroLimit() {
+    void shouldCalculateForUnRegisteredAndUnderLimit() {
         BonusService service = new BonusService();
 
         // подготавливаем данные:
-        long amount = 0;
-        boolean registered = true;
-        long expected = 0;
+        long amount = 5000;
+        boolean registered = false;
+        long expected = 50;
 
         // вызываем целевой метод:
         long actual = service.calculate(amount, registered);
@@ -51,13 +51,13 @@ public class BonusServiceTest {
         Assertions.assertEquals(expected, actual);
     }
     @Test
-    void shouldCalculateForRegisteredAndSubZeroLimit() {
+    void shouldCalculateForUnRegisteredAndOverLimit() {
         BonusService service = new BonusService();
 
         // подготавливаем данные:
-        long amount = -100;
-        boolean registered = true;
-        long expected = -3;
+        long amount = 100_000;
+        boolean registered = false;
+        long expected = 500;
 
         // вызываем целевой метод:
         long actual = service.calculate(amount, registered);
